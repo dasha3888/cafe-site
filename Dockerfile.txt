@@ -1,0 +1,13 @@
+FROM php:8.3-apache
+
+# Установка расширений для подключения к MySQL
+RUN docker-php-ext-install pdo pdo_mysql mysqli
+
+# Включение mod_rewrite (для дружественных URL портала)
+RUN a2enmod rewrite
+
+# Включение вывода ошибок PHP (этап разработки)
+RUN echo "display_errors = On" >> /usr/local/etc/php/conf.d/docker-php-ext-error.ini \
+    && echo "error_reporting = E_ALL" >> /usr/local/etc/php/conf.d/docker-php-ext-error.ini
+
+COPY src/ /var/www/html/
