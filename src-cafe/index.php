@@ -31,7 +31,7 @@ $dishes=$stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
     <!-- 4. Правильный H1 (только один на страницу) -->
-    <h1>Меню кафе</h1>
+    <h1>Меню нашего кафе (обновлено)</h1>
     
     <form method="POST"><input type="text" name="dish" placeholder="Блюдо" required> <input type="number" name="price" placeholder="Цена" required> <button>Добавить</button></form><br>
 
